@@ -1,5 +1,7 @@
 # @plinth-lab/deckcore-ui
 
+**简体中文** | [English](./README.en.md)
+
 > **磐台 DeckCore 开源 Vue 3 企业级 UI 组件库与多容器主题引擎（MIT License）**
 >
 > High-density Enterprise Vue 3 UI Primitives & `WeakMap` Multi-Container Theme Engine, powered by **Reka UI**, **Tailwind CSS v4**, and **TanStack Virtual**.
@@ -11,6 +13,7 @@
 - **官网与在线文档**：https://plinth-lab.com/
 - **全栈实机后台演示**：https://demo.plinth-lab.com/
 - **组件库实时试玩**：https://plinth-lab.com/demo
+- **开源全家桶**：[deckcore-community](https://github.com/plinth-lab/deckcore-community) · [deckcore-ui](https://github.com/plinth-lab/deckcore-ui) · [deckcore-grid](https://github.com/plinth-lab/deckcore-grid) · [taskd](https://github.com/plinth-lab/taskd)
 - **技术交流 QQ 群**：`1134554599` · **商务邮箱**：`contact@plinth-lab.com`
 
 ---
