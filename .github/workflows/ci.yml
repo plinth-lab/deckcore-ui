@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: |
+          if [ -f package-lock.json ]; then
+            npm ci
+          else
+            npm install --package-lock=false
+          fi
+      - run: npm run typecheck
+      - run: npm run build
+      - name: Verify public theme API
+        run: node --input-type=module -e "import { applyDeckCoreTheme } from './dist/deckcore-ui.es.js'; if (typeof applyDeckCoreTheme !== 'function') throw new Error('Missing theme API'); applyDeckCoreTheme({});"

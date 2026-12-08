@@ -1,3 +1,4 @@
+/** Public theme API with DeckCore names and legacy FlowDesk compatibility. */
 export {
   BRAND_COLOR_PRESETS,
   DARK_TEXT_BRIGHTNESS_MAX,
@@ -49,4 +50,13 @@ export {
   type FlowDeskVibePreset,
   type ResolvedFlowDeskThemeConfig,
   type RgbColor
+} from './themeRuntime'
+
+/** Apply a DeckCore theme globally or to one container; identical to applyFlowDeskTheme. */
+export { applyFlowDeskTheme as applyDeckCoreTheme } from './themeRuntime'
+
+export type {
+  FlowDeskThemeConfig as DeckCoreThemeConfig,
+  FlowDeskThemePreset as DeckCoreThemePreset,
+  ResolvedFlowDeskThemeConfig as ResolvedDeckCoreThemeConfig
 } from './themeRuntime'
