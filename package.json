@@ -1,6 +1,6 @@
 {
   "name": "@plinth-lab/deckcore-ui",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Plinth DeckCore Enterprise Vue 3 UI Primitives & Multi-Container WeakMap Theme Engine (Reka UI + Tailwind CSS v4)",
   "license": "MIT",
   "author": "Plinth Lab (磐石工坊) <contact@plinth-lab.com>",
