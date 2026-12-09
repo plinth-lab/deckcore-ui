@@ -1,0 +1,88 @@
+# @plinth-lab/deckcore-ui
+
+> Plinth DeckCore Enterprise Vue 3 UI Primitives & WeakMap Multi-Container Theme Engine (MIT License).
+
+## Installation
+
+```bash
+npm install @plinth-lab/deckcore-ui vue reka-ui @lucide/vue @tanstack/vue-virtual
+```
+
+```ts
+import '@plinth-lab/deckcore-ui/style.css'
+import { FdButton, FdVirtualSelect, FdDatePicker, applyDeckCoreTheme } from '@plinth-lab/deckcore-ui'
+applyDeckCoreTheme({ preset: 'robin-feather' })
+```
+
+## Components (35)
+
+- **FdBadge**: 状态角标与计数徽章组件，支持圆点、数字溢出与语义色调。 Props: `value, max, dot, hidden, variant`.
+- **FdBulkActionBar**: 表格多选后浮现的批量操作工具栏，展示选中条数与批量动作按钮。 Props: `selectedCount*, actions, unitLabel, sticky, clearText, showWhenEmpty`. Emits: `action, clear`.
+- **FdButton**: 企业级按钮原语，支持 6 种变体、5 种尺寸、加载态与块级布局。 Props: `variant, size, block, loading, disabled, nativeType`. Emits: `click`.
+- **FdCheckbox**: 高密度复选框组件，支持受控布尔值、半选态（indeterminate）与标签插槽。 Props: `label, disabled, size`. Emits: `change`.
+- **FdCodeViewer**: 只读代码与 SQL 查看器，支持语法高亮、行号、一键复制与换行切换。 Props: `modelValue, code, language, editable, height, maxHeight, lineNumbers, foldable (+2)`. Emits: `update:modelValue, copy, format`.
+- **FdConfirm**: 确认与输入提示弹窗组件，支持多语气图标、二次输入校验与 ESC 关闭。 Props: `mode, tone, title, message, confirmText, cancelText, danger, closeOnEscape (+4)`. Emits: `confirm, cancel`.
+- **FdContextMenu**: 右键上下文菜单组件，支持分组菜单项、快捷键提示与容器层隔离。 Props: `items, disabled, to, contentClass`. Emits: `select`.
+- **FdCronInput**: 可视化 Cron 表达式输入器，内置常用预设、语义解析与下次触发时间预览。 Props: `placeholder, disabled, readonly, previewCount, offsetMinutes, inline`. Emits: `change`.
+- **FdDataGrid**: 高密度企业数据网格，支持虚拟行渲染、左右粘性固定列、表头拖拽调宽、多列排序与汇总行。 Props: `columns*, data*, fixedData, rowKey, rowHeight, headerHeight, estimatedRowHeight, loading (+3)`. Emits: `scroll`.
+- **FdDatePicker**: 全功能日期/日期范围/日期时间/月份/ISO 整周（gggg-ww周）选择器，支持快捷预设。 Props: `modelValue, type, range, rangeShortcuts, showShortcuts, shortcuts, format, valueFormat (+12)`. Emits: `update:modelValue, change, select-range, visible-change, blur`.
+- **FdDialog**: 模态对话框组件，支持容器级 Portal 挂载隔离、自定义头尾插槽与尺寸预设。 Props: `title, description, width, maxWidth, closeOnClickOutside, closeOnEscape, showClose, to (+2)`. Emits: `close`.
+- **FdDrawer**: 侧边抽屉面板组件，支持四向滑出、自定义宽度与容器级覆盖层隔离。 Props: `title, description, side, size, closeOnClickOutside, closeOnEscape, showClose, to (+2)`. Emits: `close`.
+- **FdDropdown**: 下拉操作菜单组件，支持图标、危险项高亮、禁用项与自定义触发器。 Props: `items, side, align, sideOffset, to, contentClass`. Emits: `select`.
+- **FdEmptyState**: 空态占位组件，支持图标、标题、描述与操作插槽。 Props: `title, description, icon, size, actionLabel, actionVariant`. Emits: `action`.
+- **FdFilterBuilder**: 可视化嵌套条件筛选构建器，支持 AND/OR 分组、字段类型运算符联动与规则求值。 Props: `fields*, maxDepth, disabled, compact, depth`. Emits: `change`.
+- **FdIcon**: 统一图标包装原语，规范尺寸、描边与辅助阅读属性。 Props: `icon*, size, spin, class`.
+- **FdImageLightbox**: 图片灯箱预览组件，支持缩放、旋转、多图切换与键盘导航。 Props: `images, src, minScale, maxScale, loop`.
+- **FdInput**: 高密度文本与数值输入框，支持前后缀插槽、清除按钮、字符计数与错误态。 Props: `size, type, placeholder, disabled, readonly, clearable, invalid, maxlength (+2)`. Emits: `clear, focus, blur, keydown`.
+- **FdMetricCard**: KPI 指标卡组件，支持主指标、环比趋势、内置迷你折线图（Sparkline）与下钻点击。 Props: `title*, value*, prefix, suffix, subtitle, delta, deltaLabel, trend (+5)`. Emits: `click`.
+- **FdPagination**: 分页控制条组件，支持页码跳转、每页条数切换与总条数展示。 Props: `currentPage, pageSize, total, totalLabel, pageSizes, disabled`. Emits: `current-change, size-change`.
+- **FdPopover**: 轻量级浮层气泡组件，支持多方向定位、点击外部关闭与关闭作用域插槽。 Props: `side, align, sideOffset, showArrow, width, modal, disabled, to (+1)`.
+- **FdRadioGroup**: 单选按钮组，支持标准圆点与分段按钮风格。 Props: `options, variant, size, disabled, orientation`. Emits: `change`.
+- **FdSelect**: 标准下拉选择框，支持分组选项、多选、清除与本地过滤。 Props: `options, groups, placeholder, disabled, clearable, size, to, contentClass`. Emits: `change, clear`.
+- **FdSkeleton**: 骨架屏加载占位组件，支持文本行、头像与矩形卡片预设。 Props: `variant, rows, columns, width, height, animated`.
+- **FdSpinner**: 轻量级加载指示器，用于按钮、面板与异步区域加载反馈。 Props: `size, class`.
+- **FdSplitPane**: 可拖拽调整比例的双栏分屏容器，支持水平与垂直方向及最小尺寸限制。 Props: `direction, defaultSizes, minSizes, maxSizes, collapsible, autoSaveId, disabled, class`. Emits: `layout`.
+- **FdStepper**: 步骤条组件，支持横向/纵向进度展示、步骤状态与点击切换。 Props: `steps*, orientation, linear, compact`. Emits: `change`.
+- **FdSwitch**: 开关切换原语，支持加载态、文字标签与无障碍角色语义。 Props: `activeValue, inactiveValue, activeText, inactiveText, disabled, size, ariaLabel`. Emits: `change`.
+- **FdTabs**: 标签页导航组件，支持线条/胶囊样式、角标与按值动态具名插槽。 Props: `items, variant, size, listClass`. Emits: `change`.
+- **FdTag**: 语义标签组件，支持多色调、可关闭按钮与尺寸变体。 Props: `variant, tone, size, closable`. Emits: `close`.
+- **FdTagInput**: 多值标签与批量粘贴输入框，支持分隔符拆词、去重统计与上限控制。 Props: `placeholder, disabled, readonly, dedupe, maxTags, splitRegex, showCount, copyable (+2)`. Emits: `change, batchPaste`.
+- **FdToastViewport**: 全局/局部轻提示（Toast）渲染视口，配合 showFdToast 与 showFdToastPromise 使用。 Props: `toasts, zIndex, maxVisible`. Emits: `clickToast, dismiss, pause, resume, undo, action`.
+- **FdTooltip**: 悬停文字提示组件，支持方向定位、延迟显示与自定义内容插槽。 Props: `content, side, align, sideOffset, delayDuration, disabled, to, contentClass`.
+- **FdVirtualSelect**: 十万级虚拟滚动下拉选择器，支持单/多选、标签折叠、远程搜索与自定义过滤。 Props: `modelValue, options, multiple, clearable, filterable, filterMethod, remote, remoteMethod (+14)`. Emits: `update:modelValue, change, visible-change, clear`.
+- **FdVirtualTreeSelect**: 十万级虚拟滚动树形选择器，支持三级分组、三态勾选、懒展开与标签折叠。 Props: `modelValue, data, props, nodeKey, multiple, showCheckbox, checkStrictly, clearable (+15)`. Emits: `update:modelValue, change, visible-change, clear`.
+
+## Helper & Overlay APIs
+
+- `./lib/utils`: `cn`
+- `./overlayHost`: `showFdToast`, `updateFdToast`, `showFdToastPromise`, `dismissFdToast`, `dismissAllFdToasts`, `hasVisibleFdToasts`, `showFdConfirm`, `hasVisibleFdConfirm`, `closeVisibleFdConfirm`, `handleFdConfirmEscape`
+- `./lib/filterBuilder`: `createFilterRule`, `createFilterGroup`, `operatorsForFieldType`, `operatorNeedsValue`, `normalizeFilterGroup`, `countActiveFilterRules`, `evaluateFilterGroup`
+- `./lib/sparkline`: `buildSparklineSvgPath`, `computeTrendDelta`
+- `./lib/crontab`: `CRON_QUICK_PRESETS`, `CRON_NICKNAMES`, `parseCrontab`
+- `./lib/datePresets`: `resolveDateRangePreset`, `buildDefaultDateRangePresets`
+- `./i18n/zhCN`: `zhCN`
+- `./i18n/enUS`: `enUS`
+- `./i18n/locale`: `FLOWDESK_LOCALE_BUNDLES`, `FLOWDESK_LOCALE_KEY`, `createFlowDeskLocaleContext`, `interpolateLocaleMessage`, `normalizeFlowDeskLocale`, `provideFlowDeskLocale`, `resolveLocaleMessage`, `useFlowDeskLocale`
+- `./i18n/formatters`: `FLOWDESK_TIMEZONE_OPTIONS`, `formatCurrencyLocale`, `formatDateTimeInZone`, `formatNumberLocale`, `setFlowDeskTimeZone`, `useFlowDeskTimeZone`
+
+## Built-in Theme Presets (14)
+
+- `light` (light) — 清雅青瓷: 默认亮色 · 经典深栏 + 清新碧青 (primary: `#0f766e`)
+- `slate-pro` (light) — 极简商务: 浅灰白侧栏 · 沉稳钢蓝 (primary: `#3b5b8a`)
+- `warm-ivory` (light) — 暖纸雅韵: 暖白纸感 · 琥珀陶土 (primary: `#b45309`)
+- `mint-breeze` (light) — 薄荷森系: 清新护眼浅绿 · 墨松侧栏 (primary: `#047857`)
+- `aurora-glass` (light) — 冰川天青: 清透浅蓝底色 · 冰川海蓝点缀 (primary: `#0369a1`)
+- `crystal-mist` (light) — 雾紫曜石: 淡雅浅紫底色 · 曜石深栏 (primary: `#4f46e5`)
+- `robin-feather` (light) — 羽白星紫: 羽白珍珠底 · 柔雾星紫与香槟金 (primary: `#7c3aed`)
+- `dark` (dark) — 深邃暗夜: 默认暗黑 · 深海灰蓝 + 荧光青 (primary: `#14b8a6`)
+- `midnight-indigo` (dark) — 午夜靛蓝: 墨靛底色 · 柔和紫蓝点缀 (primary: `#818cf8`)
+- `obsidian-gold` (dark) — 黑曜琥珀: 高端炭黑 · 暖金琥珀质感 (primary: `#f59e0b`)
+- `nord-frost` (dark) — 北欧极光: 深邃极夜蓝黑 · 冰川青点缀 (primary: `#88c0d0`)
+- `neon-glass` (dark) — 霓虹暗夜: 赛博深海蓝黑 · 霓虹电青 (primary: `#38bdf8`)
+- `velvet-aurora` (dark) — 星云极光: 深空星云紫黑 · 极光翠绿 (primary: `#34d399`)
+- `robin-night` (dark) — 夜幕星穹: 夜幕靛蓝底 · 柔紫星光与香槟金 (primary: `#c084fc`)
+
+## Structured Metadata
+
+- Machine-readable manifest: `./ai-manifest.json`
+- Full documentation: https://plinth-lab.com/llms.txt

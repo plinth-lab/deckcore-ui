@@ -1,0 +1,3350 @@
+{
+  "schemaVersion": "1.0.0",
+  "package": "@plinth-lab/deckcore-ui",
+  "version": "0.1.0",
+  "install": "npm install @plinth-lab/deckcore-ui vue reka-ui @lucide/vue @tanstack/vue-virtual",
+  "styleImport": "import '@plinth-lab/deckcore-ui/style.css'",
+  "componentCount": 35,
+  "components": [
+    {
+      "name": "FdBadge",
+      "file": "packages/vue-runtime/src/ui/FdBadge.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "状态角标与计数徽章组件，支持圆点、数字溢出与语义色调。",
+      "props": [
+        {
+          "name": "value",
+          "type": "number | string",
+          "required": false
+        },
+        {
+          "name": "max",
+          "type": "number",
+          "required": false,
+          "default": "99"
+        },
+        {
+          "name": "dot",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "hidden",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "variant",
+          "type": "BadgeVariants['variant']",
+          "required": false,
+          "default": "'danger'"
+        }
+      ],
+      "emits": [],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdBulkActionBar",
+      "file": "packages/vue-runtime/src/ui/FdBulkActionBar.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "表格多选后浮现的批量操作工具栏，展示选中条数与批量动作按钮。",
+      "props": [
+        {
+          "name": "selectedCount",
+          "type": "number",
+          "required": true
+        },
+        {
+          "name": "actions",
+          "type": "readonly FdBulkActionItem[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "unitLabel",
+          "type": "string",
+          "required": false,
+          "default": "'项'"
+        },
+        {
+          "name": "sticky",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "clearText",
+          "type": "string",
+          "required": false,
+          "default": "'取消选择'"
+        },
+        {
+          "name": "showWhenEmpty",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "emits": [
+        {
+          "name": "action",
+          "payload": "[key: string]"
+        },
+        {
+          "name": "clear",
+          "payload": "[]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "exportedTypes": [
+        "FdBulkActionItem"
+      ]
+    },
+    {
+      "name": "FdButton",
+      "file": "packages/vue-runtime/src/ui/FdButton.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "企业级按钮原语，支持 6 种变体、5 种尺寸、加载态与块级布局。",
+      "props": [
+        {
+          "name": "variant",
+          "type": "ButtonVariants['variant']",
+          "required": false,
+          "default": "'default'"
+        },
+        {
+          "name": "size",
+          "type": "ButtonVariants['size']",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "block",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "nativeType",
+          "type": "'button' | 'submit' | 'reset'",
+          "required": false,
+          "default": "'button'"
+        }
+      ],
+      "emits": [
+        {
+          "name": "click",
+          "payload": "[event: MouseEvent]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdCheckbox",
+      "file": "packages/vue-runtime/src/ui/FdCheckbox.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "高密度复选框组件，支持受控布尔值、半选态（indeterminate）与标签插槽。",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "default": "'md'"
+        }
+      ],
+      "emits": [
+        {
+          "name": "change",
+          "payload": "[value: boolean | 'indeterminate']"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdCodeViewer",
+      "file": "packages/vue-runtime/src/ui/FdCodeViewer.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "只读代码与 SQL 查看器，支持语法高亮、行号、一键复制与换行切换。",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "code",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "language",
+          "type": "FdCodeLanguage",
+          "required": false,
+          "default": "'json'"
+        },
+        {
+          "name": "editable",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "height",
+          "type": "string",
+          "required": false,
+          "default": "'320px'"
+        },
+        {
+          "name": "maxHeight",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "lineNumbers",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "foldable",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "showToolbar",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        }
+      ],
+      "emits": [
+        {
+          "name": "update:modelValue",
+          "payload": "[value: string]"
+        },
+        {
+          "name": "copy",
+          "payload": "[text: string]"
+        },
+        {
+          "name": "format",
+          "payload": "[formatted: string]"
+        }
+      ],
+      "slots": [],
+      "exportedTypes": [
+        "FdCodeLanguage"
+      ]
+    },
+    {
+      "name": "FdConfirm",
+      "file": "packages/vue-runtime/src/ui/FdConfirm.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "确认与输入提示弹窗组件，支持多语气图标、二次输入校验与 ESC 关闭。",
+      "props": [
+        {
+          "name": "mode",
+          "type": "FdConfirmMode",
+          "required": false,
+          "default": "'confirm'"
+        },
+        {
+          "name": "tone",
+          "type": "FdConfirmTone",
+          "required": false,
+          "default": "'question'"
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "message",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "confirmText",
+          "type": "string",
+          "required": false,
+          "default": "'确定'"
+        },
+        {
+          "name": "cancelText",
+          "type": "string",
+          "required": false,
+          "default": "'取消'"
+        },
+        {
+          "name": "danger",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "closeOnEscape",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "zIndex",
+          "type": "number",
+          "required": false,
+          "default": "2400"
+        },
+        {
+          "name": "to",
+          "type": "string | HTMLElement",
+          "required": false,
+          "default": "'body'"
+        },
+        {
+          "name": "containerClass",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "contentClass",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        }
+      ],
+      "emits": [
+        {
+          "name": "confirm",
+          "payload": "[]"
+        },
+        {
+          "name": "cancel",
+          "payload": "[]"
+        }
+      ],
+      "slots": [],
+      "exportedTypes": [
+        "FdConfirmMode",
+        "FdConfirmTone"
+      ]
+    },
+    {
+      "name": "FdContextMenu",
+      "file": "packages/vue-runtime/src/ui/FdContextMenu.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "右键上下文菜单组件，支持分组菜单项、快捷键提示与容器层隔离。",
+      "props": [
+        {
+          "name": "items",
+          "type": "FdMenuOption[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "to",
+          "type": "string | HTMLElement",
+          "required": false
+        },
+        {
+          "name": "contentClass",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        }
+      ],
+      "emits": [
+        {
+          "name": "select",
+          "payload": "[key: string, item: FdMenuOption]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "content"
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdCronInput",
+      "file": "packages/vue-runtime/src/ui/FdCronInput.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "可视化 Cron 表达式输入器，内置常用预设、语义解析与下次触发时间预览。",
+      "props": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "'分 时 日 月 星期'"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "previewCount",
+          "type": "number",
+          "required": false,
+          "default": "5"
+        },
+        {
+          "name": "offsetMinutes",
+          "type": "number",
+          "required": false,
+          "default": "480"
+        },
+        {
+          "name": "inline",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "emits": [
+        {
+          "name": "change",
+          "payload": "[expression: string]"
+        }
+      ],
+      "slots": [],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdDataGrid",
+      "file": "packages/vue-runtime/src/ui/FdDataGrid.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui",
+        "@plinth-lab/deckcore-grid"
+      ],
+      "description": "高密度企业数据网格，支持虚拟行渲染、左右粘性固定列、表头拖拽调宽、多列排序与汇总行。",
+      "props": [
+        {
+          "name": "columns",
+          "type": "FdDataGridColumn[]",
+          "required": true
+        },
+        {
+          "name": "data",
+          "type": "Array<Record<string, unknown>>",
+          "required": true
+        },
+        {
+          "name": "fixedData",
+          "type": "Array<Record<string, unknown>>",
+          "required": false
+        },
+        {
+          "name": "rowKey",
+          "type": "string | ((row: Record<string, unknown>, index: number) => string | number)",
+          "required": false,
+          "default": "'id'"
+        },
+        {
+          "name": "rowHeight",
+          "type": "number",
+          "required": false,
+          "default": "36"
+        },
+        {
+          "name": "headerHeight",
+          "type": "number",
+          "required": false,
+          "default": "36"
+        },
+        {
+          "name": "estimatedRowHeight",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "rowClass",
+          "type": "(params: { rowData: Record<string, unknown>; rowIndex: number }) => string",
+          "required": false
+        },
+        {
+          "name": "rowEventHandlers",
+          "type": "Record<string, (params: { rowData: Record<string, unknown>; rowIndex: number; event: Event }) => void>",
+          "required": false
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "required": false,
+          "default": "'暂无数据'"
+        }
+      ],
+      "emits": [
+        {
+          "name": "scroll",
+          "payload": "[payload: { scrollLeft: number; scrollTop: number; target: HTMLElement }]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "empty"
+        }
+      ],
+      "exportedTypes": [
+        "FdDataGridColumn"
+      ]
+    },
+    {
+      "name": "FdDatePicker",
+      "file": "packages/vue-runtime/src/ui/FdDatePicker.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "全功能日期/日期范围/日期时间/月份/ISO 整周（gggg-ww周）选择器，支持快捷预设。",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "string | number | Date | [string, string] | null",
+          "required": false
+        },
+        {
+          "name": "type",
+          "type": "'date' | 'datetime' | 'week' | 'month' | 'year' | 'daterange' | 'datetimerange'",
+          "required": false,
+          "default": "'date'"
+        },
+        {
+          "name": "range",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "rangeShortcuts",
+          "type": "boolean",
+          "required": false,
+          "description": "Displays range quick shortcuts even on paired single-date pickers and emits `select-range`."
+        },
+        {
+          "name": "showShortcuts",
+          "type": "boolean",
+          "required": false,
+          "default": "undefined"
+        },
+        {
+          "name": "shortcuts",
+          "type": "readonly FdDatePresetKey[]",
+          "required": false,
+          "default": "() => ['today', 'yesterday', 'last7d', 'last30d', 'thisMonth', 'lastMonth']"
+        },
+        {
+          "name": "format",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "valueFormat",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "'选择日期'"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "editable",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "showWeekNumber",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "hideIcon",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "defaultValue",
+          "type": "Date",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "to",
+          "type": "string | HTMLElement",
+          "required": false
+        }
+      ],
+      "emits": [
+        {
+          "name": "update:modelValue",
+          "payload": "[value: string | [string, string]]"
+        },
+        {
+          "name": "change",
+          "payload": "[value: string | [string, string]]"
+        },
+        {
+          "name": "select-range",
+          "payload": "[range: [string, string]]"
+        },
+        {
+          "name": "visible-change",
+          "payload": "[visible: boolean]"
+        },
+        {
+          "name": "blur",
+          "payload": "[event: FocusEvent]"
+        }
+      ],
+      "slots": [],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdDialog",
+      "file": "packages/vue-runtime/src/ui/FdDialog.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "模态对话框组件，支持容器级 Portal 挂载隔离、自定义头尾插槽与尺寸预设。",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "width",
+          "type": "string | number",
+          "required": false,
+          "default": "'520px'"
+        },
+        {
+          "name": "maxWidth",
+          "type": "string",
+          "required": false,
+          "default": "'calc(100vw - 32px)'"
+        },
+        {
+          "name": "closeOnClickOutside",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "closeOnEscape",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "showClose",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "to",
+          "type": "string | HTMLElement",
+          "required": false,
+          "default": "'body'"
+        },
+        {
+          "name": "overlayClass",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "contentClass",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        }
+      ],
+      "emits": [
+        {
+          "name": "close",
+          "payload": "[]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "trigger"
+        },
+        {
+          "name": "header",
+          "scopedProps": [
+            "title",
+            "description"
+          ]
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "footer"
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdDrawer",
+      "file": "packages/vue-runtime/src/ui/FdDrawer.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "侧边抽屉面板组件，支持四向滑出、自定义宽度与容器级覆盖层隔离。",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "side",
+          "type": "'right' | 'left' | 'top' | 'bottom'",
+          "required": false,
+          "default": "'right'"
+        },
+        {
+          "name": "size",
+          "type": "string | number",
+          "required": false,
+          "default": "'460px'"
+        },
+        {
+          "name": "closeOnClickOutside",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "closeOnEscape",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "showClose",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "to",
+          "type": "string | HTMLElement",
+          "required": false,
+          "default": "'body'"
+        },
+        {
+          "name": "overlayClass",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "contentClass",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        }
+      ],
+      "emits": [
+        {
+          "name": "close",
+          "payload": "[]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "trigger"
+        },
+        {
+          "name": "header",
+          "scopedProps": [
+            "title",
+            "description"
+          ]
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "footer"
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdDropdown",
+      "file": "packages/vue-runtime/src/ui/FdDropdown.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "下拉操作菜单组件，支持图标、危险项高亮、禁用项与自定义触发器。",
+      "props": [
+        {
+          "name": "items",
+          "type": "FdMenuOption[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "side",
+          "type": "'top' | 'right' | 'bottom' | 'left'",
+          "required": false,
+          "default": "'bottom'"
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'center' | 'end'",
+          "required": false,
+          "default": "'end'"
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "required": false,
+          "default": "6"
+        },
+        {
+          "name": "to",
+          "type": "string | HTMLElement",
+          "required": false
+        },
+        {
+          "name": "contentClass",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        }
+      ],
+      "emits": [
+        {
+          "name": "select",
+          "payload": "[key: string, item: FdMenuOption]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "trigger"
+        },
+        {
+          "name": "default"
+        },
+        {
+          "name": "content"
+        }
+      ],
+      "exportedTypes": [
+        "FdMenuOption"
+      ]
+    },
+    {
+      "name": "FdEmptyState",
+      "file": "packages/vue-runtime/src/ui/FdEmptyState.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "空态占位组件，支持图标、标题、描述与操作插槽。",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": false,
+          "default": "'暂无数据'"
+        },
+        {
+          "name": "description",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "icon",
+          "type": "Component",
+          "required": false,
+          "default": "Inbox"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "actionLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "actionVariant",
+          "type": "'default' | 'primary'",
+          "required": false,
+          "default": "'default'"
+        }
+      ],
+      "emits": [
+        {
+          "name": "action",
+          "payload": "[]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "icon"
+        },
+        {
+          "name": "title"
+        },
+        {
+          "name": "description"
+        },
+        {
+          "name": "actions"
+        },
+        {
+          "name": "default"
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdFilterBuilder",
+      "file": "packages/vue-runtime/src/ui/FdFilterBuilder.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "可视化嵌套条件筛选构建器，支持 AND/OR 分组、字段类型运算符联动与规则求值。",
+      "props": [
+        {
+          "name": "fields",
+          "type": "readonly FdFilterFieldDef[]",
+          "required": true
+        },
+        {
+          "name": "maxDepth",
+          "type": "number",
+          "required": false,
+          "default": "3"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "compact",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "depth",
+          "type": "number",
+          "required": false,
+          "default": "0"
+        }
+      ],
+      "emits": [
+        {
+          "name": "change",
+          "payload": "[group: FdFilterGroup]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "group-actions"
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdIcon",
+      "file": "packages/vue-runtime/src/ui/FdIcon.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "统一图标包装原语，规范尺寸、描边与辅助阅读属性。",
+      "props": [
+        {
+          "name": "icon",
+          "type": "Component",
+          "required": true
+        },
+        {
+          "name": "size",
+          "type": "keyof typeof SIZE_MAP | number",
+          "required": false,
+          "default": "'sm'"
+        },
+        {
+          "name": "spin",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdImageLightbox",
+      "file": "packages/vue-runtime/src/ui/FdImageLightbox.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "图片灯箱预览组件，支持缩放、旋转、多图切换与键盘导航。",
+      "props": [
+        {
+          "name": "images",
+          "type": "readonly FdLightboxImage[]",
+          "required": false,
+          "default": "() => []"
+        },
+        {
+          "name": "src",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "minScale",
+          "type": "number",
+          "required": false,
+          "default": "0.25"
+        },
+        {
+          "name": "maxScale",
+          "type": "number",
+          "required": false,
+          "default": "6"
+        },
+        {
+          "name": "loop",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "exportedTypes": [
+        "FdLightboxImage"
+      ]
+    },
+    {
+      "name": "FdInput",
+      "file": "packages/vue-runtime/src/ui/FdInput.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "高密度文本与数值输入框，支持前后缀插槽、清除按钮、字符计数与错误态。",
+      "props": [
+        {
+          "name": "size",
+          "type": "InputVariants['size']",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "type",
+          "type": "string",
+          "required": false,
+          "default": "'text'"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "invalid",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "maxlength",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "showCount",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "autocomplete",
+          "type": "string",
+          "required": false,
+          "default": "'off'"
+        }
+      ],
+      "emits": [
+        {
+          "name": "clear",
+          "payload": "[]"
+        },
+        {
+          "name": "focus",
+          "payload": "[event: FocusEvent]"
+        },
+        {
+          "name": "blur",
+          "payload": "[event: FocusEvent]"
+        },
+        {
+          "name": "keydown",
+          "payload": "[event: KeyboardEvent]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "prefix"
+        },
+        {
+          "name": "suffix"
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdMetricCard",
+      "file": "packages/vue-runtime/src/ui/FdMetricCard.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "KPI 指标卡组件，支持主指标、环比趋势、内置迷你折线图（Sparkline）与下钻点击。",
+      "props": [
+        {
+          "name": "title",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "value",
+          "type": "string | number",
+          "required": true
+        },
+        {
+          "name": "prefix",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "suffix",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "subtitle",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "delta",
+          "type": "number | string",
+          "required": false
+        },
+        {
+          "name": "deltaLabel",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "trend",
+          "type": "'up' | 'down' | 'flat' | 'auto'",
+          "required": false,
+          "default": "'auto'"
+        },
+        {
+          "name": "invertTrendColors",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "sparkline",
+          "type": "readonly number[]",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "'primary' | 'success' | 'warning' | 'danger' | 'info'",
+          "required": false,
+          "default": "'primary'"
+        },
+        {
+          "name": "clickable",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "emits": [
+        {
+          "name": "click",
+          "payload": "[event: MouseEvent]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "icon"
+        },
+        {
+          "name": "extra"
+        },
+        {
+          "name": "footer"
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdPagination",
+      "file": "packages/vue-runtime/src/ui/FdPagination.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "分页控制条组件，支持页码跳转、每页条数切换与总条数展示。",
+      "props": [
+        {
+          "name": "currentPage",
+          "type": "number",
+          "required": false,
+          "default": "1"
+        },
+        {
+          "name": "pageSize",
+          "type": "number",
+          "required": false,
+          "default": "20"
+        },
+        {
+          "name": "total",
+          "type": "number",
+          "required": false,
+          "default": "0"
+        },
+        {
+          "name": "totalLabel",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "pageSizes",
+          "type": "number[]",
+          "required": false,
+          "default": "() => [20, 50, 100, 200]"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "emits": [
+        {
+          "name": "current-change",
+          "payload": "[page: number]"
+        },
+        {
+          "name": "size-change",
+          "payload": "[size: number]"
+        }
+      ],
+      "slots": [],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdPopover",
+      "file": "packages/vue-runtime/src/ui/FdPopover.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "轻量级浮层气泡组件，支持多方向定位、点击外部关闭与关闭作用域插槽。",
+      "props": [
+        {
+          "name": "side",
+          "type": "'top' | 'right' | 'bottom' | 'left'",
+          "required": false,
+          "default": "'bottom'"
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'center' | 'end'",
+          "required": false,
+          "default": "'center'"
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "required": false,
+          "default": "6"
+        },
+        {
+          "name": "showArrow",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "width",
+          "type": "string | number",
+          "required": false
+        },
+        {
+          "name": "modal",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "to",
+          "type": "string | HTMLElement",
+          "required": false
+        },
+        {
+          "name": "contentClass",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [
+        {
+          "name": "trigger"
+        },
+        {
+          "name": "default",
+          "scopedProps": [
+            "close"
+          ]
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdRadioGroup",
+      "file": "packages/vue-runtime/src/ui/FdRadioGroup.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "单选按钮组，支持标准圆点与分段按钮风格。",
+      "props": [
+        {
+          "name": "options",
+          "type": "readonly FdRadioOption[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "variant",
+          "type": "'default' | 'button'",
+          "required": false,
+          "default": "'default'"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "required": false,
+          "default": "'horizontal'"
+        }
+      ],
+      "emits": [
+        {
+          "name": "change",
+          "payload": "[value: string | number]"
+        }
+      ],
+      "slots": [],
+      "exportedTypes": [
+        "FdRadioOption"
+      ]
+    },
+    {
+      "name": "FdSelect",
+      "file": "packages/vue-runtime/src/ui/FdSelect.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "标准下拉选择框，支持分组选项、多选、清除与本地过滤。",
+      "props": [
+        {
+          "name": "options",
+          "type": "readonly FdSelectOption[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "groups",
+          "type": "readonly FdSelectGroup[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "'请选择'"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md' | 'lg'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "to",
+          "type": "string | HTMLElement",
+          "required": false
+        },
+        {
+          "name": "contentClass",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        }
+      ],
+      "emits": [
+        {
+          "name": "change",
+          "payload": "[value: string | number]"
+        },
+        {
+          "name": "clear",
+          "payload": "[]"
+        }
+      ],
+      "slots": [],
+      "exportedTypes": [
+        "FdSelectGroup",
+        "FdSelectOption"
+      ]
+    },
+    {
+      "name": "FdSkeleton",
+      "file": "packages/vue-runtime/src/ui/FdSkeleton.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "骨架屏加载占位组件，支持文本行、头像与矩形卡片预设。",
+      "props": [
+        {
+          "name": "variant",
+          "type": "'text' | 'rect' | 'circle' | 'card' | 'table'",
+          "required": false,
+          "default": "'text'"
+        },
+        {
+          "name": "rows",
+          "type": "number",
+          "required": false,
+          "default": "3"
+        },
+        {
+          "name": "columns",
+          "type": "number",
+          "required": false,
+          "default": "4"
+        },
+        {
+          "name": "width",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "height",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "animated",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdSpinner",
+      "file": "packages/vue-runtime/src/ui/FdSpinner.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "轻量级加载指示器，用于按钮、面板与异步区域加载反馈。",
+      "props": [
+        {
+          "name": "size",
+          "type": "'xs' | 'sm' | 'md' | 'lg'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdSplitPane",
+      "file": "packages/vue-runtime/src/ui/FdSplitPane.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "可拖拽调整比例的双栏分屏容器，支持水平与垂直方向及最小尺寸限制。",
+      "props": [
+        {
+          "name": "direction",
+          "type": "'horizontal' | 'vertical'",
+          "required": false,
+          "default": "'horizontal'"
+        },
+        {
+          "name": "defaultSizes",
+          "type": "[number, number]",
+          "required": false,
+          "default": "[38, 62]"
+        },
+        {
+          "name": "minSizes",
+          "type": "[number, number]",
+          "required": false,
+          "default": "[18, 22]"
+        },
+        {
+          "name": "maxSizes",
+          "type": "[number, number]",
+          "required": false,
+          "default": "[80, 82]"
+        },
+        {
+          "name": "collapsible",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "autoSaveId",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "class",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        }
+      ],
+      "emits": [
+        {
+          "name": "layout",
+          "payload": "[sizes: number[]]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "first"
+        },
+        {
+          "name": "left"
+        },
+        {
+          "name": "second"
+        },
+        {
+          "name": "right"
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdStepper",
+      "file": "packages/vue-runtime/src/ui/FdStepper.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "步骤条组件，支持横向/纵向进度展示、步骤状态与点击切换。",
+      "props": [
+        {
+          "name": "steps",
+          "type": "readonly FdStepItem[]",
+          "required": true
+        },
+        {
+          "name": "orientation",
+          "type": "'horizontal' | 'vertical'",
+          "required": false,
+          "default": "'horizontal'"
+        },
+        {
+          "name": "linear",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "compact",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "emits": [
+        {
+          "name": "change",
+          "payload": "[step: number]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "`step-${model}`",
+          "scopedProps": [
+            "step"
+          ]
+        },
+        {
+          "name": "content",
+          "scopedProps": [
+            "step"
+          ]
+        }
+      ],
+      "exportedTypes": [
+        "FdStepItem"
+      ]
+    },
+    {
+      "name": "FdSwitch",
+      "file": "packages/vue-runtime/src/ui/FdSwitch.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "开关切换原语，支持加载态、文字标签与无障碍角色语义。",
+      "props": [
+        {
+          "name": "activeValue",
+          "type": "boolean | string | number",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "inactiveValue",
+          "type": "boolean | string | number",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "activeText",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "inactiveText",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "ariaLabel",
+          "type": "string",
+          "required": false
+        }
+      ],
+      "emits": [
+        {
+          "name": "change",
+          "payload": "[value: boolean | string | number]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdTabs",
+      "file": "packages/vue-runtime/src/ui/FdTabs.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "标签页导航组件，支持线条/胶囊样式、角标与按值动态具名插槽。",
+      "props": [
+        {
+          "name": "items",
+          "type": "FdTabItem[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "variant",
+          "type": "'line' | 'pill' | 'card'",
+          "required": false,
+          "default": "'line'"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "listClass",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        }
+      ],
+      "emits": [
+        {
+          "name": "change",
+          "payload": "[value: string | number]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "`tab-${String(tab.value)}`",
+          "scopedProps": [
+            "tab"
+          ]
+        }
+      ],
+      "exportedTypes": [
+        "FdTabItem"
+      ]
+    },
+    {
+      "name": "FdTag",
+      "file": "packages/vue-runtime/src/ui/FdTag.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "语义标签组件，支持多色调、可关闭按钮与尺寸变体。",
+      "props": [
+        {
+          "name": "variant",
+          "type": "TagVariants['variant']",
+          "required": false
+        },
+        {
+          "name": "tone",
+          "type": "TagVariants['variant'] | 'neutral'",
+          "required": false
+        },
+        {
+          "name": "size",
+          "type": "TagVariants['size']",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "closable",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        }
+      ],
+      "emits": [
+        {
+          "name": "close",
+          "payload": "[event: MouseEvent]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "default"
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdTagInput",
+      "file": "packages/vue-runtime/src/ui/FdTagInput.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "多值标签与批量粘贴输入框，支持分隔符拆词、去重统计与上限控制。",
+      "props": [
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "'输入或粘贴标签'"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "readonly",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "dedupe",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "maxTags",
+          "type": "number",
+          "required": false
+        },
+        {
+          "name": "splitRegex",
+          "type": "RegExp",
+          "required": false,
+          "default": "() => /[\\r\\n,，;；\\s]+/"
+        },
+        {
+          "name": "showCount",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "copyable",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "required": false,
+          "default": "true"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "default": "'md'"
+        }
+      ],
+      "emits": [
+        {
+          "name": "change",
+          "payload": "[tags: string[]]"
+        },
+        {
+          "name": "batchPaste",
+          "payload": "[stats: FdTagInputStats]"
+        }
+      ],
+      "slots": [],
+      "exportedTypes": [
+        "FdTagInputStats"
+      ]
+    },
+    {
+      "name": "FdToastViewport",
+      "file": "packages/vue-runtime/src/ui/FdToastViewport.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "全局/局部轻提示（Toast）渲染视口，配合 showFdToast 与 showFdToastPromise 使用。",
+      "props": [
+        {
+          "name": "toasts",
+          "type": "readonly FdToastEntry[]",
+          "required": false,
+          "default": "[]"
+        },
+        {
+          "name": "zIndex",
+          "type": "number",
+          "required": false,
+          "default": "2600"
+        },
+        {
+          "name": "maxVisible",
+          "type": "number",
+          "required": false,
+          "default": "3"
+        }
+      ],
+      "emits": [
+        {
+          "name": "clickToast",
+          "payload": "[entry: FdToastEntry]"
+        },
+        {
+          "name": "dismiss",
+          "payload": "[id: string]"
+        },
+        {
+          "name": "pause",
+          "payload": "[id: string]"
+        },
+        {
+          "name": "resume",
+          "payload": "[id: string]"
+        },
+        {
+          "name": "undo",
+          "payload": "[entry: FdToastEntry]"
+        },
+        {
+          "name": "action",
+          "payload": "[entry: FdToastEntry]"
+        }
+      ],
+      "slots": [],
+      "exportedTypes": [
+        "FdToastEntry",
+        "FdToastType"
+      ]
+    },
+    {
+      "name": "FdTooltip",
+      "file": "packages/vue-runtime/src/ui/FdTooltip.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui"
+      ],
+      "description": "悬停文字提示组件，支持方向定位、延迟显示与自定义内容插槽。",
+      "props": [
+        {
+          "name": "content",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        },
+        {
+          "name": "side",
+          "type": "'top' | 'right' | 'bottom' | 'left'",
+          "required": false,
+          "default": "'top'"
+        },
+        {
+          "name": "align",
+          "type": "'start' | 'center' | 'end'",
+          "required": false,
+          "default": "'center'"
+        },
+        {
+          "name": "sideOffset",
+          "type": "number",
+          "required": false,
+          "default": "6"
+        },
+        {
+          "name": "delayDuration",
+          "type": "number",
+          "required": false,
+          "default": "180"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "to",
+          "type": "string | HTMLElement",
+          "required": false
+        },
+        {
+          "name": "contentClass",
+          "type": "string",
+          "required": false,
+          "default": "''"
+        }
+      ],
+      "emits": [],
+      "slots": [
+        {
+          "name": "default"
+        },
+        {
+          "name": "content"
+        }
+      ],
+      "exportedTypes": []
+    },
+    {
+      "name": "FdVirtualSelect",
+      "file": "packages/vue-runtime/src/ui/FdVirtualSelect.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui",
+        "@plinth-lab/deckcore-grid"
+      ],
+      "description": "十万级虚拟滚动下拉选择器，支持单/多选、标签折叠、远程搜索与自定义过滤。",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "options",
+          "type": "FdVirtualSelectOption[]",
+          "required": false,
+          "default": "() => []"
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "filterable",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "filterMethod",
+          "type": "(query: string) => void",
+          "required": false
+        },
+        {
+          "name": "remote",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "remoteMethod",
+          "type": "(query: string) => void",
+          "required": false
+        },
+        {
+          "name": "loading",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "collapseTags",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "maxCollapseTags",
+          "type": "number",
+          "required": false,
+          "default": "1"
+        },
+        {
+          "name": "allowCreate",
+          "type": "boolean",
+          "required": false
+        },
+        {
+          "name": "itemHeight",
+          "type": "number",
+          "required": false,
+          "default": "30"
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "'请选择'"
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "required": false,
+          "default": "'暂无匹配选项'"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "popperClass",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "popperStyle",
+          "type": "string | CSSProperties",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "to",
+          "type": "string | HTMLElement",
+          "required": false
+        }
+      ],
+      "emits": [
+        {
+          "name": "update:modelValue",
+          "payload": "[value: unknown]"
+        },
+        {
+          "name": "change",
+          "payload": "[value: unknown]"
+        },
+        {
+          "name": "visible-change",
+          "payload": "[visible: boolean]"
+        },
+        {
+          "name": "clear",
+          "payload": "[]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "tag"
+        },
+        {
+          "name": "header"
+        },
+        {
+          "name": "default",
+          "scopedProps": [
+            "item"
+          ]
+        }
+      ],
+      "exportedTypes": [
+        "FdVirtualSelectOption"
+      ]
+    },
+    {
+      "name": "FdVirtualTreeSelect",
+      "file": "packages/vue-runtime/src/ui/FdVirtualTreeSelect.vue",
+      "packages": [
+        "@plinth-lab/deckcore-ui",
+        "@plinth-lab/deckcore-grid"
+      ],
+      "description": "十万级虚拟滚动树形选择器，支持三级分组、三态勾选、懒展开与标签折叠。",
+      "props": [
+        {
+          "name": "modelValue",
+          "type": "unknown",
+          "required": false
+        },
+        {
+          "name": "data",
+          "type": "ReadonlyArray<any>",
+          "required": false,
+          "default": "() => []"
+        },
+        {
+          "name": "props",
+          "type": "FdTreePropsMap | Record<string, unknown> | any",
+          "required": false
+        },
+        {
+          "name": "nodeKey",
+          "type": "string",
+          "required": false,
+          "default": "'value'"
+        },
+        {
+          "name": "multiple",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "showCheckbox",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "checkStrictly",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "clearable",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "filterable",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "collapseTags",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "maxCollapseTags",
+          "type": "number",
+          "required": false,
+          "default": "1"
+        },
+        {
+          "name": "defaultExpandAll",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "defaultExpandedKeys",
+          "type": "ReadonlyArray<string | number>",
+          "required": false
+        },
+        {
+          "name": "disabled",
+          "type": "boolean",
+          "required": false,
+          "default": "false"
+        },
+        {
+          "name": "placeholder",
+          "type": "string",
+          "required": false,
+          "default": "'请选择'"
+        },
+        {
+          "name": "emptyText",
+          "type": "string",
+          "required": false,
+          "default": "'暂无匹配项'"
+        },
+        {
+          "name": "itemHeight",
+          "type": "number",
+          "required": false,
+          "default": "30"
+        },
+        {
+          "name": "size",
+          "type": "'sm' | 'md'",
+          "required": false,
+          "default": "'md'"
+        },
+        {
+          "name": "popperClass",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "popperStyle",
+          "type": "string | CSSProperties",
+          "required": false
+        },
+        {
+          "name": "id",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": false
+        },
+        {
+          "name": "to",
+          "type": "string | HTMLElement",
+          "required": false
+        }
+      ],
+      "emits": [
+        {
+          "name": "update:modelValue",
+          "payload": "[value: unknown]"
+        },
+        {
+          "name": "change",
+          "payload": "[value: unknown]"
+        },
+        {
+          "name": "visible-change",
+          "payload": "[visible: boolean]"
+        },
+        {
+          "name": "clear",
+          "payload": "[]"
+        }
+      ],
+      "slots": [
+        {
+          "name": "tag"
+        },
+        {
+          "name": "header"
+        },
+        {
+          "name": "default",
+          "scopedProps": [
+            "node",
+            "data"
+          ]
+        }
+      ],
+      "exportedTypes": [
+        "FdTreePropsMap"
+      ]
+    }
+  ],
+  "helpers": [
+    {
+      "source": "./lib/utils",
+      "exports": [
+        "cn"
+      ],
+      "types": []
+    },
+    {
+      "source": "./overlayHost",
+      "exports": [
+        "showFdToast",
+        "updateFdToast",
+        "showFdToastPromise",
+        "dismissFdToast",
+        "dismissAllFdToasts",
+        "hasVisibleFdToasts",
+        "showFdConfirm",
+        "hasVisibleFdConfirm",
+        "closeVisibleFdConfirm",
+        "handleFdConfirmEscape"
+      ],
+      "types": [
+        "FdToastOptions",
+        "FdToastHandle",
+        "FdToastPromiseMessages",
+        "FdConfirmOptions"
+      ]
+    },
+    {
+      "source": "./lib/filterBuilder",
+      "exports": [
+        "createFilterRule",
+        "createFilterGroup",
+        "operatorsForFieldType",
+        "operatorNeedsValue",
+        "normalizeFilterGroup",
+        "countActiveFilterRules",
+        "evaluateFilterGroup"
+      ],
+      "types": [
+        "FdFilterOperator",
+        "FdFilterFieldType",
+        "FdFilterFieldOption",
+        "FdFilterFieldDef",
+        "FdFilterCondition",
+        "FdFilterGroup",
+        "FdFilterNode"
+      ]
+    },
+    {
+      "source": "./lib/sparkline",
+      "exports": [
+        "buildSparklineSvgPath",
+        "computeTrendDelta"
+      ],
+      "types": []
+    },
+    {
+      "source": "./lib/crontab",
+      "exports": [
+        "CRON_QUICK_PRESETS",
+        "CRON_NICKNAMES",
+        "parseCrontab"
+      ],
+      "types": [
+        "CrontabFieldInfo",
+        "CrontabNextRun",
+        "CrontabParseResult"
+      ]
+    },
+    {
+      "source": "./lib/datePresets",
+      "exports": [
+        "resolveDateRangePreset",
+        "buildDefaultDateRangePresets"
+      ],
+      "types": [
+        "FdDatePresetKey",
+        "FdDateRangePreset"
+      ]
+    },
+    {
+      "source": "./i18n/zhCN",
+      "exports": [
+        "zhCN"
+      ],
+      "types": [
+        "FlowDeskLocaleMessages"
+      ]
+    },
+    {
+      "source": "./i18n/enUS",
+      "exports": [
+        "enUS"
+      ],
+      "types": []
+    },
+    {
+      "source": "./i18n/locale",
+      "exports": [
+        "FLOWDESK_LOCALE_BUNDLES",
+        "FLOWDESK_LOCALE_KEY",
+        "createFlowDeskLocaleContext",
+        "interpolateLocaleMessage",
+        "normalizeFlowDeskLocale",
+        "provideFlowDeskLocale",
+        "resolveLocaleMessage",
+        "useFlowDeskLocale"
+      ],
+      "types": [
+        "CreateFlowDeskLocaleOptions",
+        "DeepPartial",
+        "FlowDeskLocaleCode",
+        "FlowDeskLocaleContext",
+        "FlowDeskLocaleOverrides",
+        "FlowDeskLocaleParams"
+      ]
+    },
+    {
+      "source": "./i18n/formatters",
+      "exports": [
+        "FLOWDESK_TIMEZONE_OPTIONS",
+        "formatCurrencyLocale",
+        "formatDateTimeInZone",
+        "formatNumberLocale",
+        "setFlowDeskTimeZone",
+        "useFlowDeskTimeZone"
+      ],
+      "types": [
+        "FlowDeskTimezoneOption"
+      ]
+    }
+  ],
+  "themeHelpers": [
+    {
+      "source": "./themeRuntime",
+      "exports": [
+        "BRAND_COLOR_PRESETS",
+        "DARK_TEXT_BRIGHTNESS_MAX",
+        "DARK_TEXT_BRIGHTNESS_MIN",
+        "DEFAULT_DARK_TEXT_BRIGHTNESS",
+        "DEFAULT_FLOWDESK_THEME",
+        "THEME_BACKGROUND_FX_OPTIONS",
+        "THEME_CLICK_FX_OPTIONS",
+        "THEME_DENSITY_OPTIONS",
+        "THEME_PRESET_OPTIONS",
+        "THEME_RADIUS_OPTIONS",
+        "THEME_VIBE_PRESETS",
+        "applyFlowDeskTheme",
+        "blendHexOver",
+        "clearStoredFlowDeskTheme",
+        "deriveBrandPalette",
+        "deriveDarkTextPalette",
+        "getFlowDeskThemeState",
+        "getFlowDeskContainerThemeState",
+        "registerThemePreset",
+        "unregisterThemePreset",
+        "listThemePresets",
+        "themePresetVersion",
+        "themePresets",
+        "getHexContrastRatio",
+        "getThemePresetOption",
+        "hexToRgb",
+        "isDarkThemePreset",
+        "loadStoredFlowDeskTheme",
+        "normalizeHexColor",
+        "patchFlowDeskTheme",
+        "resetFlowDeskTheme",
+        "resolveInitialFlowDeskTheme",
+        "sanitizeDarkTextBrightness",
+        "sanitizeThemeConfig",
+        "saveStoredFlowDeskTheme",
+        "selectFlowDeskPreset"
+      ],
+      "types": [
+        "DeckCoreThemePresetDefinition",
+        "DeckCoreResolvedThemePreset",
+        "DeckCoreBuiltinThemePreset",
+        "FlowDeskBackgroundFx",
+        "FlowDeskClickFx",
+        "FlowDeskThemeConfig",
+        "FlowDeskThemeDensity",
+        "FlowDeskThemeMode",
+        "FlowDeskThemePreset",
+        "FlowDeskThemePresetOption",
+        "FlowDeskThemeRadiusScale",
+        "FlowDeskVibePreset",
+        "ResolvedFlowDeskThemeConfig",
+        "RgbColor"
+      ]
+    }
+  ],
+  "themes": {
+    "presets": [
+      {
+        "value": "light",
+        "label": "清雅青瓷",
+        "description": "默认亮色 · 经典深栏 + 清新碧青",
+        "mode": "light",
+        "defaultPrimary": "#0f766e",
+        "swatches": [
+          "#f2f5f5",
+          "#ffffff",
+          "#20222a",
+          "#0f766e"
+        ]
+      },
+      {
+        "value": "slate-pro",
+        "label": "极简商务",
+        "description": "浅灰白侧栏 · 沉稳钢蓝",
+        "mode": "light",
+        "defaultPrimary": "#3b5b8a",
+        "swatches": [
+          "#eef1f5",
+          "#ffffff",
+          "#f8fafc",
+          "#3b5b8a"
+        ]
+      },
+      {
+        "value": "warm-ivory",
+        "label": "暖纸雅韵",
+        "description": "暖白纸感 · 琥珀陶土",
+        "mode": "light",
+        "defaultPrimary": "#b45309",
+        "swatches": [
+          "#f2efe8",
+          "#fffdfa",
+          "#f1ede4",
+          "#b45309"
+        ]
+      },
+      {
+        "value": "mint-breeze",
+        "label": "薄荷森系",
+        "description": "清新护眼浅绿 · 墨松侧栏",
+        "mode": "light",
+        "defaultPrimary": "#047857",
+        "swatches": [
+          "#eef5f1",
+          "#fcfffd",
+          "#122922",
+          "#047857"
+        ]
+      },
+      {
+        "value": "aurora-glass",
+        "label": "冰川天青",
+        "description": "清透浅蓝底色 · 冰川海蓝点缀",
+        "mode": "light",
+        "defaultPrimary": "#0369a1",
+        "swatches": [
+          "#edf4fb",
+          "#fafdff",
+          "#f1f7fd",
+          "#0369a1"
+        ],
+        "auraSwatches": [
+          "#38bdf8",
+          "#818cf8"
+        ]
+      },
+      {
+        "value": "crystal-mist",
+        "label": "雾紫曜石",
+        "description": "淡雅浅紫底色 · 曜石深栏",
+        "mode": "light",
+        "defaultPrimary": "#4f46e5",
+        "swatches": [
+          "#f1f2f9",
+          "#fcfcff",
+          "#18192b",
+          "#4f46e5"
+        ],
+        "auraSwatches": [
+          "#818cf8",
+          "#f472b6"
+        ]
+      },
+      {
+        "value": "robin-feather",
+        "label": "羽白星紫",
+        "description": "羽白珍珠底 · 柔雾星紫与香槟金",
+        "mode": "light",
+        "defaultPrimary": "#7c3aed",
+        "swatches": [
+          "#faf8ff",
+          "#ffffff",
+          "#1e1b4b",
+          "#7c3aed"
+        ],
+        "auraSwatches": [
+          "#a78bfa",
+          "#eab308"
+        ]
+      },
+      {
+        "value": "dark",
+        "label": "深邃暗夜",
+        "description": "默认暗黑 · 深海灰蓝 + 荧光青",
+        "mode": "dark",
+        "defaultPrimary": "#14b8a6",
+        "swatches": [
+          "#0c121c",
+          "#141d2b",
+          "#0c1322",
+          "#14b8a6"
+        ]
+      },
+      {
+        "value": "midnight-indigo",
+        "label": "午夜靛蓝",
+        "description": "墨靛底色 · 柔和紫蓝点缀",
+        "mode": "dark",
+        "defaultPrimary": "#818cf8",
+        "swatches": [
+          "#0c0e19",
+          "#14182a",
+          "#0c0f1c",
+          "#818cf8"
+        ]
+      },
+      {
+        "value": "obsidian-gold",
+        "label": "黑曜琥珀",
+        "description": "高端炭黑 · 暖金琥珀质感",
+        "mode": "dark",
+        "defaultPrimary": "#f59e0b",
+        "swatches": [
+          "#101012",
+          "#1a1a1e",
+          "#101013",
+          "#f59e0b"
+        ]
+      },
+      {
+        "value": "nord-frost",
+        "label": "北欧极光",
+        "description": "深邃极夜蓝黑 · 冰川青点缀",
+        "mode": "dark",
+        "defaultPrimary": "#88c0d0",
+        "swatches": [
+          "#111722",
+          "#17202e",
+          "#0e141f",
+          "#88c0d0"
+        ],
+        "auraSwatches": [
+          "#38bdf8",
+          "#818cf8"
+        ]
+      },
+      {
+        "value": "neon-glass",
+        "label": "霓虹暗夜",
+        "description": "赛博深海蓝黑 · 霓虹电青",
+        "mode": "dark",
+        "defaultPrimary": "#38bdf8",
+        "swatches": [
+          "#070a14",
+          "#0f1629",
+          "#0a0f1f",
+          "#38bdf8"
+        ],
+        "auraSwatches": [
+          "#06b6d4",
+          "#a855f7"
+        ]
+      },
+      {
+        "value": "velvet-aurora",
+        "label": "星云极光",
+        "description": "深空星云紫黑 · 极光翠绿",
+        "mode": "dark",
+        "defaultPrimary": "#34d399",
+        "swatches": [
+          "#0b0917",
+          "#141126",
+          "#0f0c1d",
+          "#34d399"
+        ],
+        "auraSwatches": [
+          "#10b981",
+          "#8b5cf6"
+        ]
+      },
+      {
+        "value": "robin-night",
+        "label": "夜幕星穹",
+        "description": "夜幕靛蓝底 · 柔紫星光与香槟金",
+        "mode": "dark",
+        "defaultPrimary": "#c084fc",
+        "swatches": [
+          "#0f0d24",
+          "#161433",
+          "#120f2b",
+          "#c084fc"
+        ],
+        "auraSwatches": [
+          "#a855f7",
+          "#facc15"
+        ]
+      }
+    ],
+    "tokens": {
+      "bg": [
+        {
+          "name": "--fd-bg-canvas",
+          "defaultValue": "#f2f5f5"
+        },
+        {
+          "name": "--fd-bg-surface",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-bg-subtle",
+          "defaultValue": "#f6f8f8"
+        },
+        {
+          "name": "--fd-bg-elevated",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-bg-overlay",
+          "defaultValue": "rgba(15, 23, 42, 0.45)"
+        }
+      ],
+      "text": [
+        {
+          "name": "--fd-text-primary",
+          "defaultValue": "#303133"
+        },
+        {
+          "name": "--fd-text-secondary",
+          "defaultValue": "#606266"
+        },
+        {
+          "name": "--fd-text-muted",
+          "defaultValue": "#606875"
+        },
+        {
+          "name": "--fd-text-placeholder",
+          "defaultValue": "#737985"
+        },
+        {
+          "name": "--fd-text-inverse",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-text-sm",
+          "defaultValue": "13px"
+        },
+        {
+          "name": "--fd-text-body",
+          "defaultValue": "14px"
+        },
+        {
+          "name": "--fd-text-heading",
+          "defaultValue": "16px"
+        },
+        {
+          "name": "--fd-text-title",
+          "defaultValue": "18px"
+        }
+      ],
+      "border": [
+        {
+          "name": "--fd-border-subtle",
+          "defaultValue": "#e1e7e7"
+        },
+        {
+          "name": "--fd-border-default",
+          "defaultValue": "#cbd5d6"
+        },
+        {
+          "name": "--fd-border-strong",
+          "defaultValue": "#a3b3b5"
+        }
+      ],
+      "primary": [
+        {
+          "name": "--fd-primary",
+          "defaultValue": "#0f766e"
+        },
+        {
+          "name": "--fd-primary-hover",
+          "defaultValue": "#0d6962"
+        },
+        {
+          "name": "--fd-primary-active",
+          "defaultValue": "#0b5b55"
+        },
+        {
+          "name": "--fd-primary-soft",
+          "defaultValue": "rgba(15, 118, 110, 0.11)"
+        },
+        {
+          "name": "--fd-primary-foreground",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-focus-ring",
+          "defaultValue": "0 0 0 3px rgba(15, 118, 110, 0.15)"
+        },
+        {
+          "name": "--fd-primary-weak",
+          "defaultValue": "#f0fdfa"
+        }
+      ],
+      "status": [
+        {
+          "name": "--fd-success",
+          "defaultValue": "#15803d"
+        },
+        {
+          "name": "--fd-success-soft",
+          "defaultValue": "rgba(21, 128, 61, 0.12)"
+        },
+        {
+          "name": "--fd-success-foreground",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-success-text",
+          "defaultValue": "#166534"
+        },
+        {
+          "name": "--fd-warning",
+          "defaultValue": "#b45309"
+        },
+        {
+          "name": "--fd-warning-soft",
+          "defaultValue": "rgba(180, 83, 9, 0.12)"
+        },
+        {
+          "name": "--fd-warning-foreground",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-warning-text",
+          "defaultValue": "#92400e"
+        },
+        {
+          "name": "--fd-danger",
+          "defaultValue": "#dc2626"
+        },
+        {
+          "name": "--fd-danger-hover",
+          "defaultValue": "#b91c1c"
+        },
+        {
+          "name": "--fd-danger-active",
+          "defaultValue": "#991b1b"
+        },
+        {
+          "name": "--fd-danger-soft",
+          "defaultValue": "rgba(220, 38, 38, 0.12)"
+        },
+        {
+          "name": "--fd-danger-foreground",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-danger-text",
+          "defaultValue": "#b91c1c"
+        },
+        {
+          "name": "--fd-info",
+          "defaultValue": "#0369a1"
+        },
+        {
+          "name": "--fd-info-soft",
+          "defaultValue": "rgba(3, 105, 161, 0.12)"
+        },
+        {
+          "name": "--fd-info-foreground",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-info-text",
+          "defaultValue": "#075985"
+        }
+      ],
+      "radius": [
+        {
+          "name": "--fd-radius-xs",
+          "defaultValue": "3px"
+        },
+        {
+          "name": "--fd-radius-sm",
+          "defaultValue": "5px"
+        },
+        {
+          "name": "--fd-radius-md",
+          "defaultValue": "6px"
+        },
+        {
+          "name": "--fd-radius-lg",
+          "defaultValue": "10px"
+        }
+      ],
+      "control": [
+        {
+          "name": "--fd-control-height-sm",
+          "defaultValue": "24px"
+        },
+        {
+          "name": "--fd-control-height",
+          "defaultValue": "28px"
+        },
+        {
+          "name": "--fd-control-height-lg",
+          "defaultValue": "32px"
+        },
+        {
+          "name": "--fd-control-px",
+          "defaultValue": "10px"
+        }
+      ],
+      "shell": [
+        {
+          "name": "--fd-sidebar-bg",
+          "defaultValue": "#20222A"
+        },
+        {
+          "name": "--fd-sidebar-submenu-bg",
+          "defaultValue": "rgba(0, 0, 0, 0.20)"
+        },
+        {
+          "name": "--fd-sidebar-text",
+          "defaultValue": "rgba(255, 255, 255, 0.82)"
+        },
+        {
+          "name": "--fd-sidebar-text-strong",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-sidebar-muted",
+          "defaultValue": "rgba(219, 229, 243, 0.62)"
+        },
+        {
+          "name": "--fd-sidebar-border",
+          "defaultValue": "rgba(255, 255, 255, 0.08)"
+        },
+        {
+          "name": "--fd-sidebar-divider",
+          "defaultValue": "rgba(0, 0, 0, 0.25)"
+        },
+        {
+          "name": "--fd-sidebar-hover",
+          "defaultValue": "rgba(255, 255, 255, 0.07)"
+        },
+        {
+          "name": "--fd-sidebar-active-bg",
+          "defaultValue": "var(--fd-primary)"
+        },
+        {
+          "name": "--fd-sidebar-active-text",
+          "defaultValue": "var(--fd-primary-foreground)"
+        },
+        {
+          "name": "--fd-sidebar-active-indicator",
+          "defaultValue": "#78b4ff"
+        },
+        {
+          "name": "--fd-sidebar-input-bg",
+          "defaultValue": "rgba(255, 255, 255, 0.08)"
+        },
+        {
+          "name": "--fd-sidebar-input-border",
+          "defaultValue": "rgba(255, 255, 255, 0.14)"
+        },
+        {
+          "name": "--fd-sidebar-pin-accent",
+          "defaultValue": "#5fb878"
+        },
+        {
+          "name": "--fd-topbar-bg",
+          "defaultValue": "var(--fd-bg-surface)"
+        },
+        {
+          "name": "--fd-tab-bg",
+          "defaultValue": "#f7f9fc"
+        },
+        {
+          "name": "--fd-tab-hover-bg",
+          "defaultValue": "#edf2f7"
+        },
+        {
+          "name": "--fd-tab-text",
+          "defaultValue": "#455468"
+        },
+        {
+          "name": "--fd-table-header-bg",
+          "defaultValue": "#f7f9fc"
+        },
+        {
+          "name": "--fd-table-header-text",
+          "defaultValue": "#1f2d3d"
+        },
+        {
+          "name": "--fd-table-text",
+          "defaultValue": "var(--fd-text-secondary)"
+        },
+        {
+          "name": "--fd-table-hover-bg",
+          "defaultValue": "#eef4ff"
+        },
+        {
+          "name": "--fd-table-stripe-bg",
+          "defaultValue": "#ffffff"
+        },
+        {
+          "name": "--fd-table-row-height",
+          "defaultValue": "32px"
+        }
+      ],
+      "typographyAndMotion": [
+        {
+          "name": "--fd-font-sans",
+          "defaultValue": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", \"Hiragino Sans GB\", \"Microsoft YaHei\", sans-serif"
+        },
+        {
+          "name": "--fd-font-mono",
+          "defaultValue": "ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, \"Liberation Mono\", monospace"
+        },
+        {
+          "name": "--fd-motion-duration",
+          "defaultValue": "180ms"
+        },
+        {
+          "name": "--fd-motion-ease",
+          "defaultValue": "cubic-bezier(0.22, 1, 0.36, 1)"
+        },
+        {
+          "name": "--fd-font-size-xs",
+          "defaultValue": "13px"
+        },
+        {
+          "name": "--fd-font-size-sm",
+          "defaultValue": "13px"
+        },
+        {
+          "name": "--fd-font-size-md",
+          "defaultValue": "13px"
+        }
+      ],
+      "shadow": [
+        {
+          "name": "--fd-shadow-sm",
+          "defaultValue": "0 1px 2px rgba(15, 23, 42, 0.05)"
+        },
+        {
+          "name": "--fd-shadow-md",
+          "defaultValue": "0 8px 24px rgba(15, 23, 42, 0.10), 0 1px 3px rgba(15, 23, 42, 0.06)"
+        },
+        {
+          "name": "--fd-shadow-popover",
+          "defaultValue": "0 10px 28px -4px rgba(15, 23, 42, 0.14), 0 2px 8px rgba(15, 23, 42, 0.06)"
+        },
+        {
+          "name": "--fd-shadow-dialog",
+          "defaultValue": "0 22px 54px -12px rgba(15, 23, 42, 0.26)"
+        }
+      ],
+      "zIndex": [
+        {
+          "name": "--fd-z-sticky",
+          "defaultValue": "20"
+        },
+        {
+          "name": "--fd-z-dropdown",
+          "defaultValue": "2100"
+        },
+        {
+          "name": "--fd-z-popover",
+          "defaultValue": "2200"
+        },
+        {
+          "name": "--fd-z-modal",
+          "defaultValue": "2300"
+        },
+        {
+          "name": "--fd-z-confirm",
+          "defaultValue": "2400"
+        },
+        {
+          "name": "--fd-z-tooltip",
+          "defaultValue": "2500"
+        },
+        {
+          "name": "--fd-z-toast",
+          "defaultValue": "2600"
+        }
+      ]
+    }
+  }
+}

@@ -37,7 +37,7 @@
 ## Quick Install
 
 ```bash
-npm install @plinth-lab/deckcore-ui vue reka-ui lucide-vue-next @tanstack/vue-virtual
+npm install @plinth-lab/deckcore-ui vue reka-ui @lucide/vue @tanstack/vue-virtual
 ```
 
 ## Usage Example

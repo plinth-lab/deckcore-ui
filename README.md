@@ -37,7 +37,7 @@
 ## 快速安装
 
 ```bash
-npm install @plinth-lab/deckcore-ui vue reka-ui lucide-vue-next @tanstack/vue-virtual
+npm install @plinth-lab/deckcore-ui vue reka-ui @lucide/vue @tanstack/vue-virtual
 ```
 
 ## 使用示例
