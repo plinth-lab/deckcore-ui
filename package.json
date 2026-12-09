@@ -1,6 +1,6 @@
 {
   "name": "@plinth-lab/deckcore-ui",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Plinth DeckCore Enterprise Vue 3 UI Primitives & Multi-Container WeakMap Theme Engine (Reka UI + Tailwind CSS v4)",
   "license": "MIT",
   "author": "Plinth Lab (磐石工坊) <contact@plinth-lab.com>",
@@ -77,11 +77,21 @@
     "@codemirror/lang-sql": "^6.0.0"
   },
   "peerDependenciesMeta": {
-    "codemirror": { "optional": true },
-    "@codemirror/state": { "optional": true },
-    "@codemirror/view": { "optional": true },
-    "@codemirror/language": { "optional": true },
-    "@codemirror/lang-sql": { "optional": true }
+    "codemirror": {
+      "optional": true
+    },
+    "@codemirror/state": {
+      "optional": true
+    },
+    "@codemirror/view": {
+      "optional": true
+    },
+    "@codemirror/language": {
+      "optional": true
+    },
+    "@codemirror/lang-sql": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@codemirror/lang-sql": "^6.8.0",
